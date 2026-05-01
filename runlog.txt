@@ -1,0 +1,90 @@
+﻿
+==============================================================================
+Credit Card Fraud Detection System
+==============================================================================
+Generated dataset: 9,000 rows, fraud rate=17.62%
+
+==============================================================================
+Evaluation Metrics
+==============================================================================
+Precision: 0.3781
+Recall:    0.5051
+F1 Score:  0.4324
+Threshold: 0.35
+
+==============================================================================
+Classification Report
+==============================================================================
+              precision    recall  f1-score   support
+
+           0     0.8861    0.8225    0.8531      1854
+           1     0.3781    0.5051    0.4324       396
+
+    accuracy                         0.7667      2250
+   macro avg     0.6321    0.6638    0.6428      2250
+weighted avg     0.7967    0.7667    0.7791      2250
+
+
+==============================================================================
+Confusion Matrix
+==============================================================================
+[[1525  329]
+ [ 196  200]]
+
+==============================================================================
+Top Feature Importances
+==============================================================================
+              feature  importance
+                 hour    0.055203
+       avg_amount_30d    0.045732
+        merchant_risk    0.045693
+   credit_utilization    0.044505
+               amount    0.043886
+           log_amount    0.043450
+       velocity_score    0.042501
+ customer_tenure_days    0.042348
+       std_amount_30d    0.042190
+distance_from_home_km    0.042178
+
+==============================================================================
+Saved Artifacts
+==============================================================================
+Model saved to: artifacts\fraud_detector.joblib
+Confusion matrix plot: artifacts\confusion_matrix.png
+Feature importance plot: artifacts\feature_importance.png
+
+==============================================================================
+Sample Predictions
+==============================================================================
+python.exe : Traceback (most recent call last):
+At line:1 char:61
++ ... ning\Project-2'; & .\.venv\Scripts\python.exe -u main.py *>&1 | Out-F ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last) 
+   ::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\IITD Projects\Machine Learning\Project-2\main.py", line 92, in 
+<module>
+    main()
+    ~~~~^^
+  File "D:\IITD Projects\Machine Learning\Project-2\main.py", line 71, in main
+    predictions = model.predict_proba(sample_transactions)
+  File "D:\IITD Projects\Machine Learning\Project-2\model.py", line 136, in 
+predict_proba
+    return self.artifacts.pipeline.predict_proba(X)[:, 1]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\IITD Projects\Machine 
+Learning\Project-2\.venv\Lib\site-packages\sklearn\pipeline.py", line 858, in 
+predict_proba
+    Xt = transform.transform(Xt)
+  File "D:\IITD Projects\Machine 
+Learning\Project-2\.venv\Lib\site-packages\sklearn\utils\_set_output.py", line 
+316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "D:\IITD Projects\Machine Learning\Project-2\.venv\Lib\site-packages\skl
+earn\compose\_column_transformer.py", line 1088, in transform
+    raise ValueError(f"columns are missing: {diff}")
+ValueError: columns are missing: {'log_amount', 'risk_interaction', 
+'night_risk', 'amount_to_avg_ratio', 'velocity_24h_per_hour', 
+'rapid_repeat_flag', 'amount_to_std_ratio', 'high_amount_flag'}
